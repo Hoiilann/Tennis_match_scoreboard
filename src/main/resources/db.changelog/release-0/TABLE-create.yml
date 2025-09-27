@@ -1,0 +1,76 @@
+databaseChangeLog:
+  - changeSet:
+      id: PLAYERS-create
+      author: bikchintaev
+      changes:
+        - createTable:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: ID
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: NAME
+                  type: varchar2(32)
+        - createIndex:
+            indexName: unique_code_idx
+            tableName: PLAYERS
+            unique: true
+            columns:
+              - column:
+                  name: NAME
+      rollback:
+        - dropTable:
+            tableName: PLAYERS
+  - changeSet:
+      id: MATCHES-create
+      author: bikchintaev
+      changes:
+        - createTable:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: ID
+                  type: int
+                  autoIncrement: true
+                  constraints:
+                    primaryKey: true
+              - column:
+                  name: PLAYER_1_ID
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: PLAYER_2_ID
+                  type: int
+                  constraints:
+                    nullable: false
+              - column:
+                  name: WINNER_ID
+                  type: int
+                  constraints:
+                    nullable: false
+        - addForeignKeyConstraint:
+            constraintName: PLAYER_1
+            baseTableName: MATCHES
+            baseColumnNames: PLAYER_1_ID
+            referencedTableName: PLAYERS
+            referencedColumnNames: ID
+        - addForeignKeyConstraint:
+            constraintName: PLAYER_2
+            baseTableName: MATCHES
+            baseColumnNames: PLAYER_2_ID
+            referencedTableName: PLAYERS
+            referencedColumnNames: ID
+        - addForeignKeyConstraint:
+            constraintName: WINNER
+            baseTableName: MATCHES
+            baseColumnNames: WINNER_ID
+            referencedTableName: PLAYERS
+            referencedColumnNames: ID
+      rollback:
+        - dropTable:
+            tableName: MATCHES

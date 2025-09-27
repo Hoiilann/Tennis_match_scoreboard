@@ -1,0 +1,123 @@
+databaseChangeLog:
+  - changeSet:
+      id: PLAYERS-create
+      author: bikchintaev
+      changes:
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Ronaldo'
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Messi'
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Miku'
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Mommy'
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Ignat'
+        - insert:
+            tableName: PLAYERS
+            columns:
+              - column:
+                  name: NAME
+                  value: 'Vovan'
+      rollback:
+        - delete:
+            tableName: PLAYERS
+  - changeSet:
+      id: MATCHES-create
+      author: bikchintaev
+      changes:
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '1'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '2'
+              - column:
+                  name: WINNER_ID
+                  value: '2'
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '1'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '3'
+              - column:
+                  name: WINNER_ID
+                  value: '3'
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '6'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '3'
+              - column:
+                  name: WINNER_ID
+                  value: '3'
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '4'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '1'
+              - column:
+                  name: WINNER_ID
+                  value: '1'
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '3'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '5'
+              - column:
+                  name: WINNER_ID
+                  value: '5'
+        - insert:
+            tableName: MATCHES
+            columns:
+              - column:
+                  name: PLAYER_1_ID
+                  value: '2'
+              - column:
+                  name: PLAYER_2_ID
+                  value: '6'
+              - column:
+                  name: WINNER_ID
+                  value: '2'
+      rollback:
+        - delete:
+            tableName: MATCHES
