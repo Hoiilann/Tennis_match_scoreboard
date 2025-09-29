@@ -4,7 +4,7 @@ import dto.MatchDto;
 import dto.MatchInfoDto;
 import lombok.NoArgsConstructor;
 import services.BaseConnectionService;
-import services.MatchScoreCalculationService;
+import services.score.MatchScoreCalculationService;
 import services.OngoingMatchesService;
 
 import javax.servlet.ServletException;
