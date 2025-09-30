@@ -2,11 +2,10 @@ package services.score.stages;
 
 import dto.MatchInfoDto;
 import enums.Points;
-import services.score.ScoreStrategy;
 
 import java.util.List;
 
-public class TaiBreak extends Stage implements ScoreStrategy {
+public class TaiBreak extends Stage {
     @Override
     public List<MatchInfoDto> calculateScore(List<MatchInfoDto> matchInfoDto, int playerWins, int playerLoser) {
         if (Integer.parseInt(matchInfoDto.get(playerWins).getPoints().getPoint())+1 == LAST_POINT_TIE_BREAK_WINNER

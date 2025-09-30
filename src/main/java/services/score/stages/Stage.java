@@ -12,6 +12,14 @@ public abstract class Stage {
     static final int LAST_POINT_TIE_BREAK_WINNER = 7;
     static final int LAST_POINT_TIE_BREAK_LOSER = 5;
 
+    public List<MatchInfoDto> calculateScore (List<MatchInfoDto> matchInfoDto, int playerWins, int playerLoser) {
+        return matchInfoDto;
+    }
+
+    public Points setNewPoint (Points point) {
+        return point;
+    };
+
     public List<MatchInfoDto> setNewGameOrNewSet (List<MatchInfoDto> matchInfoDto, int playerWins, int playerLoser) {
         if(matchInfoDto.get(playerWins).getGames()+1 != LAST_GAME_IN_SET) {
             matchInfoDto = setNewGame(matchInfoDto,playerWins,playerLoser);

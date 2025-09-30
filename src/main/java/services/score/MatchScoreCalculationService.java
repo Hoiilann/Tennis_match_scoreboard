@@ -3,6 +3,7 @@ package services.score;
 import dto.MatchInfoDto;
 import enums.Points;
 import services.score.stages.FirstStage;
+import services.score.stages.ScoreStrategy;
 import services.score.stages.SecondStage;
 import services.score.stages.TaiBreak;
 
@@ -12,6 +13,8 @@ import java.util.List;
 public class MatchScoreCalculationService {
 
     private static final int LAST_SET = 3;
+
+    private final ScoreStrategy scoreStrategy = new ScoreStrategy();
 
     private static final String FIRST_STAGE = "firstStage";
     private static final String SECOND_STAGE = "secondStage";
@@ -23,23 +26,8 @@ public class MatchScoreCalculationService {
     public List<MatchInfoDto> calculateMatchScore (List<MatchInfoDto> matchInfoDto, int playerWins){
         int playerLoser = findLoser(playerWins);
         String stage = findOutPoint(matchInfoDto.get(playerWins).getPoints());
-        switch (stage) {
-            case FIRST_STAGE -> {
-                FirstStage firstStage = new FirstStage();
-                return firstStage.calculateScore(matchInfoDto, playerWins, playerLoser);
-            }
-            case SECOND_STAGE -> {
-                SecondStage secondStage = new SecondStage();
-                return secondStage.calculateScore(matchInfoDto, playerWins, playerLoser);
-            }
-            case TAI_BREAK -> {
-                TaiBreak taiBreak = new TaiBreak();
-                return taiBreak.calculateScore(matchInfoDto, playerWins, playerLoser);
-            }
-            default -> {
-                return matchInfoDto;
-            }
-        }
+        return scoreStrategy.getStrategy(stage)
+                .calculateScore(matchInfoDto,playerWins,playerLoser);
     }
 
     public List<String> defineWinner(List<MatchInfoDto> matchInfoDto){

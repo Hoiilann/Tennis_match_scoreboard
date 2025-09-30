@@ -2,11 +2,10 @@ package services.score.stages;
 
 import dto.MatchInfoDto;
 import enums.Points;
-import services.score.ScoreStrategy;
 
 import java.util.List;
 
-public class FirstStage extends Stage implements ScoreStrategy {
+public class FirstStage extends Stage {
 
     @Override
     public List<MatchInfoDto> calculateScore(List<MatchInfoDto> matchInfoDto, int playerWins, int playerLoser) {
